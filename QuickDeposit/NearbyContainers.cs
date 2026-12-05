@@ -19,6 +19,10 @@ namespace QuickDeposit
         private static readonly AccessTools.FieldRef<InventoryGui, Container> CurrentContainer =
             AccessTools.FieldRefAccess<InventoryGui, Container>("m_currentContainer");
 
+        // Private since Valheim 1.0.x; public in older versions. AccessTools finds it either way.
+        private static readonly MethodInfo ContainerCheckAccess =
+            AccessTools.Method(typeof(Container), "CheckAccess", new[] { typeof(long) });
+
         private static readonly MethodInfo ContainerLoad = AccessTools.Method(typeof(Container), "Load", Type.EmptyTypes);
 
         /// <summary>Usable containers within range of <paramref name="center"/>, nearest first.</summary>
@@ -188,7 +192,7 @@ namespace QuickDeposit
                 return false;
             }
 
-            if (!container.CheckAccess(playerId))
+            if (!HasPrivacyAccess(container, playerId))
             {
                 return false;
             }
@@ -196,6 +200,26 @@ namespace QuickDeposit
             // Never touch a container another player has open. The one we have open ourselves is fine.
             bool inUse = container.IsInUse() || nview.GetZDO().GetInt("InUse") == 1;
             return container == openContainer || !inUse;
+        }
+
+        private static bool HasPrivacyAccess(Container container, long playerId)
+        {
+            if (ContainerCheckAccess != null)
+            {
+                return (bool)ContainerCheckAccess.Invoke(container, new object[] { playerId });
+            }
+
+            // Fallback with the game's rules: public is open, private only for its builder, anything else closed.
+            switch (container.m_privacy)
+            {
+                case Container.PrivacySetting.Public:
+                    return true;
+                case Container.PrivacySetting.Private:
+                    Piece piece = container.GetComponent<Piece>();
+                    return piece != null && piece.GetCreator() == playerId;
+                default:
+                    return false;
+            }
         }
 
         private static int FreeSpaceFor(Inventory inventory, ItemDrop.ItemData item, bool useEmptySlots)

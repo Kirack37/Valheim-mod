@@ -54,7 +54,7 @@ Abre `Valheim\BepInEx\LogOutput.log` y busca `QuickDeposit` o `VoltureTaming`. S
 actualización del juego rompe alguna función, aparece una línea que empieza por
 `Could not apply`; las demás funciones siguen funcionando.
 
-Los mods están compilados para **Valheim 0.221** con BepInEx 5. Si Valheim se actualiza y algo
+Los mods están compilados para **Valheim 1.0.32** con BepInEx 5. Si Valheim se actualiza y algo
 deja de funcionar, hay que recompilarlos.
 
 ## Compilar tú mismo (opcional)
