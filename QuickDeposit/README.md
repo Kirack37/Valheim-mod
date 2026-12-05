@@ -1,6 +1,6 @@
 # QuickDeposit (mod para Valheim)
 
-Cuatro ayudas para la base y para recoger botín:
+Seis ayudas para la base, los cofres y el botín:
 
 1. **Guardar con una tecla:** pulsa **Alt izquierdo + G** y lo que llevas encima se guarda en
    los cofres cercanos que ya tienen ese objeto.
@@ -13,8 +13,12 @@ Cuatro ayudas para la base y para recoger botín:
 4. **Cosecha e imán:** pulsa **Alt izquierdo + H** y todo lo que esté listo para recoger a tu
    alrededor suelta sus objetos al suelo; después, durante unos segundos, un imán atrae hacia ti
    todo lo que hay tirado cerca, incluido el botín de los bichos.
+5. **Ordenar:** pulsa **Alt izquierdo + O** y se ordenan el cofre que tienes abierto y tu
+   inventario, juntando los montones a medias.
+6. **Buscador de cofres:** pulsa **Alt izquierdo + B**, escribe lo que buscas (en español, con o
+   sin tildes) y te dice cuántos hay y en qué cofres; esos cofres se iluminan y se marcan en el mapa.
 
-La instalación paso a paso está en el [README principal](../README.md#instalación-paso-a-paso).
+La instalación está en el [README principal](../README.md#instalación).
 
 ## 1. Guardar con una tecla
 
@@ -82,9 +86,37 @@ atrae nada.
 Ojo: los cultivos plantados hay que volver a plantarlos, igual que al recogerlos a mano. Si no
 quieres que coja piedras o ramas, añádelas a `ExcludedPickables`.
 
+## 5. Ordenar
+
+Al pulsar Alt izquierdo + O:
+
+- Se ordena el **cofre que tienes abierto** y tu **inventario** (menos la barra rápida, la primera
+  fila).
+- Los montones a medias del mismo objeto se juntan (por ejemplo, 30 + 40 de madera pasan a 50 + 20).
+- El orden es: materiales, comida, pescado, munición, trofeos, varios, y después armas,
+  herramientas y armaduras. Dentro de cada grupo, por orden alfabético.
+- Lo que llevas equipado no se junta con otros montones (las flechas que usas siguen siendo las
+  mismas).
+
+Si no tienes ningún cofre abierto, solo se ordena tu inventario.
+
+## 6. Buscador de cofres
+
+1. Pulsa **Alt izquierdo + B**. Se abre un cuadro de texto.
+2. Escribe lo que buscas, o solo una parte: `madera`, `hierro`, `carne`… Da igual mayúsculas o
+   tildes (`tunica` encuentra "Túnica"). Pulsa Enter.
+3. Verás un mensaje con **cuántos hay en total y en cuántos cofres**, y a qué distancia y en qué
+   dirección está el más cercano. Si la palabra coincide con varios objetos (por ejemplo `carne`),
+   también te dice cuántos hay de cada uno.
+4. Los cofres que lo tienen **se iluminan** y quedan **marcados en el mapa** con el nombre y la
+   cantidad durante **60 s**. Una búsqueda nueva borra las marcas de la anterior.
+
+Busca en los cofres cargados a tu alrededor, unos **100 m**, que normalmente es toda la base. Los
+cofres de otra base lejana no están cargados mientras no estés cerca, así que ahí no busca.
+
 ## Qué cofres se usan
 
-Las funciones de cofres (1, 2 y 3) siguen las mismas reglas que al abrir un cofre a mano:
+Las funciones de cofres (1, 2, 3 y 6) siguen las mismas reglas que al abrir un cofre a mano:
 
 - No se usan cofres privados de otros jugadores ni cofres dentro de guardas a las que no tienes
   acceso.
@@ -105,8 +137,8 @@ vez que arrancas el juego con el mod. Los cambios se aplican al volver a entrar 
 | `Range` | `10` | Distancia máxima a los cofres, en metros (1–50). |
 | `FillEmptySlots` | `true` | Con `false`, solo se completan los montones que ya hay; no se usan huecos libres. |
 | `IgnoreHotbar` | `true` | No guarda lo que está en la barra rápida. |
-| `OnlyPlayerBuiltContainers` | `true` | Solo usa cofres construidos por jugadores. Afecta a las tres funciones de cofres. |
-| `IncludeCartsAndShips` | `false` | Con `true`, también usa carros y barcos. Afecta a las tres funciones de cofres. |
+| `OnlyPlayerBuiltContainers` | `true` | Solo usa cofres construidos por jugadores. Afecta a todas las funciones de cofres. |
+| `IncludeCartsAndShips` | `false` | Con `true`, también usa carros y barcos. Afecta a todas las funciones de cofres. |
 | `ExcludedItems` | vacío | Objetos que nunca se guardan, por nombre interno y separados por comas. Ejemplo: `Coins,Resin`. |
 
 Las teclas usan los nombres de Unity: `LeftAlt`, `RightAlt`, `LeftControl`, `LeftShift`,
@@ -138,9 +170,26 @@ Las teclas usan los nombres de Unity: `LeftAlt`, `RightAlt`, `LeftControl`, `Lef
 | `MagnetRange` | `20` | Distancia desde la que el imán atrae objetos, en metros (2–50). |
 | `MagnetDuration` | `10` | Segundos que dura el imán (1–120). |
 
+### `[Sort]`
+
+| Opción | Por defecto | Qué hace |
+| --- | --- | --- |
+| `SortKey` | `O + LeftAlt` | Tecla o combinación para ordenar. |
+| `SortPlayerInventory` | `true` | Ordena también tu inventario. |
+| `SortHotbar` | `false` | Con `true`, también ordena la barra rápida. |
+
+### `[Search]`
+
+| Opción | Por defecto | Qué hace |
+| --- | --- | --- |
+| `SearchKey` | `B + LeftAlt` | Tecla o combinación que abre el buscador. |
+| `Range` | `100` | Distancia máxima a los cofres en los que se busca, en metros (5–300). |
+| `MarkSeconds` | `60` | Segundos que los cofres encontrados quedan iluminados y marcados en el mapa (5–600). |
+
 ## Multijugador
 
-- **Cosecha e imán:** solo afecta a tu cliente; los demás no necesitan el mod.
+- **Cosecha e imán, ordenar y buscar:** funcionan en tu juego; los demás no necesitan el mod.
+  Las marcas del mapa y la luz de los cofres solo las ves tú.
 - **Guardar y fabricar:** solo hace falta que tenga el mod quien lo usa. El mod se hace
   "dueño" del cofre en la red antes de tocarlo y relee su contenido, como al abrirlo a mano.
 - **Comida cocinada:** de cada estación de cocina "se encarga" un solo jugador, normalmente el que
@@ -154,7 +203,7 @@ funcionando. El motivo aparece en `BepInEx/LogOutput.log`, en una línea que emp
 
 ## Compilar desde el código
 
-Ver [Instalación paso a paso](../README.md#instalación-paso-a-paso) en el README principal. La
+Ver [Compilar tú mismo](../README.md#compilar-tú-mismo-opcional) en el README principal. La
 DLL queda en `QuickDeposit/bin/Release/QuickDeposit.dll` y, si se encuentra BepInEx, también se
 copia sola a `BepInEx/plugins/QuickDeposit/`.
 
@@ -170,3 +219,5 @@ copia sola a `BepInEx/plugins/QuickDeposit/`.
   cofres.
 - `PickableTracker.cs`: lleva la cuenta de lo que se puede recoger (cultivos, bayas, setas…).
 - `Harvester.cs`: la tecla de cosecha y el imán.
+- `Sorter.cs`: la tecla de ordenar.
+- `ItemSearch.cs`: el buscador, la luz de los cofres encontrados y las marcas del mapa.

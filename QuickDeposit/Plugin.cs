@@ -13,7 +13,7 @@ namespace QuickDeposit
     {
         public const string ModGuid = "kirack37.QuickDeposit";
         public const string ModName = "QuickDeposit";
-        public const string ModVersion = "1.2.0";
+        public const string ModVersion = "1.3.0";
 
         internal static ConfigEntry<KeyboardShortcut> DepositKey;
         internal static ConfigEntry<float> Range;
@@ -36,6 +36,14 @@ namespace QuickDeposit
         internal static ConfigEntry<string> ExcludedPickables;
         internal static ConfigEntry<float> MagnetRange;
         internal static ConfigEntry<float> MagnetDuration;
+
+        internal static ConfigEntry<KeyboardShortcut> SortKey;
+        internal static ConfigEntry<bool> SortPlayerInventory;
+        internal static ConfigEntry<bool> SortHotbar;
+
+        internal static ConfigEntry<KeyboardShortcut> SearchKey;
+        internal static ConfigEntry<float> SearchRange;
+        internal static ConfigEntry<float> SearchMarkSeconds;
 
         private Harmony _harmony;
 
@@ -99,6 +107,27 @@ namespace QuickDeposit
                 new ConfigDescription("How long, in seconds, the magnet stays on.",
                     new AcceptableValueRange<float>(1f, 120f)));
 
+            SortKey = Config.Bind("Sort", "SortKey",
+                new KeyboardShortcut(KeyCode.O, KeyCode.LeftAlt),
+                "Key (or key combination) that sorts the open container and your inventory: joins partial stacks and " +
+                "orders the items by type and name.");
+            SortPlayerInventory = Config.Bind("Sort", "SortPlayerInventory", true,
+                "If true, the sort key also sorts your own inventory.");
+            SortHotbar = Config.Bind("Sort", "SortHotbar", false,
+                "If true, the hotbar (first row of your inventory) is sorted too. If false, it is left as it is.");
+
+            SearchKey = Config.Bind("Search", "SearchKey",
+                new KeyboardShortcut(KeyCode.B, KeyCode.LeftAlt),
+                "Key (or key combination) that opens the search box. Type part of an item name (in the game's " +
+                "language, accents optional) and the containers that hold it light up and are marked on the map.");
+            SearchRange = Config.Bind("Search", "Range", 100f,
+                new ConfigDescription("Maximum distance, in meters, to the containers that are searched. Only " +
+                                      "containers loaded around you (roughly your whole base) can be searched.",
+                    new AcceptableValueRange<float>(5f, 300f)));
+            SearchMarkSeconds = Config.Bind("Search", "MarkSeconds", 60f,
+                new ConfigDescription("How long, in seconds, the containers found stay lit and marked on the map.",
+                    new AcceptableValueRange<float>(5f, 600f)));
+
             // Patch each feature on its own, so a game update that breaks one of them does not disable the others.
             _harmony = new Harmony(ModGuid);
             foreach (Type type in AccessTools.GetTypesFromAssembly(typeof(QuickDepositPlugin).Assembly))
@@ -131,7 +160,18 @@ namespace QuickDeposit
                 Harvester.HarvestAndAttract(Player.m_localPlayer);
             }
 
+            if (SortKey.Value.IsDown() && CanUseHotkey())
+            {
+                Sorter.SortOpenInventories(Player.m_localPlayer);
+            }
+
+            if (SearchKey.Value.IsDown() && CanUseHotkey())
+            {
+                ItemSearch.Ask();
+            }
+
             Harvester.UpdateMagnet(Time.time);
+            ItemSearch.UpdateMarks(Time.time);
         }
 
         /// <summary>Picks the message in the game's language (Spanish or English).</summary>
@@ -140,6 +180,12 @@ namespace QuickDeposit
             return Localization.instance != null && Localization.instance.GetSelectedLanguage() == "Spanish"
                 ? spanish
                 : english;
+        }
+
+        /// <summary>The item's name as the player sees it, in the game's language.</summary>
+        internal static string DisplayName(ItemDrop.ItemData item)
+        {
+            return Localization.instance != null ? Localization.instance.Localize(item.m_shared.m_name) : item.m_shared.m_name;
         }
 
         /// <summary>Parses a comma-separated list of prefab names from the config.</summary>

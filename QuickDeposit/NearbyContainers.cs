@@ -16,7 +16,7 @@ namespace QuickDeposit
         private static readonly AccessTools.FieldRef<Container, ZNetView> ContainerNView =
             AccessTools.FieldRefAccess<Container, ZNetView>("m_nview");
 
-        private static readonly AccessTools.FieldRef<InventoryGui, Container> OpenContainer =
+        private static readonly AccessTools.FieldRef<InventoryGui, Container> CurrentContainer =
             AccessTools.FieldRefAccess<InventoryGui, Container>("m_currentContainer");
 
         private static readonly MethodInfo ContainerLoad = AccessTools.Method(typeof(Container), "Load", Type.EmptyTypes);
@@ -31,7 +31,7 @@ namespace QuickDeposit
             }
 
             long playerId = Game.instance.GetPlayerProfile().GetPlayerID();
-            Container openContainer = InventoryGui.instance != null ? OpenContainer(InventoryGui.instance) : null;
+            Container openContainer = OpenContainer();
 
             foreach (Container container in ContainerTracker.Containers)
             {
@@ -47,6 +47,12 @@ namespace QuickDeposit
             containers.Sort((a, b) => Vector3.Distance(center, a.transform.position)
                 .CompareTo(Vector3.Distance(center, b.transform.position)));
             return containers;
+        }
+
+        /// <summary>The container the local player has open in the inventory screen, if any.</summary>
+        public static Container OpenContainer()
+        {
+            return InventoryGui.instance != null && InventoryGui.IsVisible() ? CurrentContainer(InventoryGui.instance) : null;
         }
 
         /// <summary>
@@ -139,7 +145,7 @@ namespace QuickDeposit
         }
 
         // Only the owner of a container may save its contents, so take ownership before writing.
-        private static void ClaimOwnership(Container container)
+        internal static void ClaimOwnership(Container container)
         {
             ZNetView nview = ContainerNView(container);
             if (!nview.IsOwner())

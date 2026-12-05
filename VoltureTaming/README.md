@@ -39,9 +39,8 @@ Si cuesta mucho, la forma segura de conseguir buicanes domados es incubar sus hu
 
 ## Instalación
 
-La instalación paso a paso está en el [README principal](../README.md#instalación-paso-a-paso).
-Al compilar, `VoltureTaming.dll` se copia solo a `BepInEx/plugins/VoltureTaming/`, y la primera
-vez que arrancas el juego se crea el archivo de configuración
+La instalación está en el [README principal](../README.md#instalación). La primera vez que
+arrancas el juego con el mod se crea el archivo de configuración
 `BepInEx/config/kirack37.VoltureTaming.cfg`.
 
 **Multijugador:** instaladlo todos los jugadores. En Valheim, de cada animal y de cada huevo
@@ -76,7 +75,7 @@ juego cambia algo de lo que necesita, la parte afectada se desactiva y el motivo
 
 ## Compilar desde el código
 
-Ver [Instalación paso a paso](../README.md#instalación-paso-a-paso) en el README principal. La
+Ver [Compilar tú mismo](../README.md#compilar-tú-mismo-opcional) en el README principal. La
 DLL queda en `VoltureTaming/bin/Release/VoltureTaming.dll` y, si se encuentra BepInEx, también se
 copia sola a `BepInEx/plugins/VoltureTaming/`.
 

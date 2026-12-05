@@ -2,104 +2,79 @@
 
 | Mod | Qué hace |
 | --- | --- |
-| [QuickDeposit](QuickDeposit/README.md) | Guardar en los cofres con una tecla, comida cocinada que se guarda sola, fabricar con los materiales de los cofres, y cosecha con imán. |
+| [QuickDeposit](QuickDeposit/README.md) | Guardar en los cofres con una tecla, comida cocinada que se guarda sola, fabricar con los materiales de los cofres, cosecha con imán, ordenar y buscador de cofres. |
 | [VoltureTaming](VoltureTaming/README.md) | Incubar huevos de buicán, domar buicanes y que los domados pongan huevos. |
 
 Cada mod explica en su README qué hace y cómo configurarlo.
 
-## Instalación paso a paso
+## Instalación
 
-Los mods se distribuyen como código: hay que compilarlos una vez en tu PC, contra tu copia del
-juego. Los pasos 1 a 4 solo se hacen la primera vez.
+No hace falta compilar nada: los mods ya compilados están en
+[`release/ValheimMods-plugins.zip`](release/ValheimMods-plugins.zip).
 
-### 1. Localiza la carpeta de Valheim
+1. **Instala BepInEx** (solo la primera vez): descarga **BepInExPack Valheim** de Thunderstore
+   (busca "BepInExPack Valheim" en thunderstore.io), abre el zip y copia el **contenido** de su
+   carpeta `BepInExPack_Valheim` dentro de la carpeta del juego, junto a `valheim.exe`. Arranca el
+   juego una vez y ciérralo, para que se creen las carpetas de BepInEx.
 
-En Steam: clic derecho en **Valheim** → **Administrar** → **Ver archivos locales**. Se abre la
-carpeta donde está `valheim.exe`. Apunta la ruta (por ejemplo
-`C:\Program Files (x86)\Steam\steamapps\common\Valheim`).
+   La carpeta del juego se abre desde Steam: clic derecho en **Valheim** → **Administrar** →
+   **Ver archivos locales**. Normalmente es
+   `C:\Program Files (x86)\Steam\steamapps\common\Valheim`.
 
-### 2. Instala BepInEx
+2. **Descarga** `release/ValheimMods-plugins.zip` (en GitHub: abre el archivo y pulsa el botón de
+   descarga).
 
-BepInEx es el cargador de mods que usa casi todo el mundo en Valheim. Elige **una** de estas dos
-formas:
+3. **Descomprímelo dentro de** `Valheim\BepInEx\plugins`. Debe quedar así:
 
-- **A mano (recomendado para estos mods):** descarga **BepInExPack Valheim** de Thunderstore
-  (busca "BepInExPack Valheim" en thunderstore.io), abre el zip y copia el **contenido** de la
-  carpeta `BepInExPack_Valheim` dentro de la carpeta del juego, junto a `valheim.exe`. Debe
-  quedar una carpeta `BepInEx` al lado de `valheim.exe`.
-- **Con r2modman:** instala "BepInExPack Valheim" en tu perfil. En el paso 6 tendrás que indicar
-  la carpeta `BepInEx` de ese perfil (en r2modman: **Settings** → **Browse profile folder**).
+   ```
+   Valheim\BepInEx\plugins\QuickDeposit\QuickDeposit.dll
+   Valheim\BepInEx\plugins\VoltureTaming\VoltureTaming.dll
+   ```
 
-### 3. Arranca el juego una vez
+   Si solo quieres uno de los dos mods, copia solo su carpeta.
 
-Entra hasta el menú principal y cierra el juego. Así BepInEx crea sus carpetas (`BepInEx/plugins`,
-`BepInEx/config`…). Si usas r2modman, arráncalo con el botón **Start modded**.
+4. **Juega.** La configuración de cada mod aparece en `Valheim\BepInEx\config` después de
+   arrancar el juego una vez con ellos.
 
-### 4. Instala el .NET SDK
+Si usas r2modman, en vez de la carpeta del juego usa la del perfil: en r2modman,
+**Settings** → **Browse profile folder** → `BepInEx\plugins`, y arranca con **Start modded**.
 
-Descarga e instala el **.NET SDK 8** (o superior) desde
-[dotnet.microsoft.com/download](https://dotnet.microsoft.com/download). Tiene que ser el **SDK**,
-no el "Runtime".
+### Multijugador
 
-### 5. Descarga el código
+Para jugar juntos, cada jugador hace los mismos pasos en su PC (BepInEx y el zip).
 
-Descarga este repositorio como zip (en GitHub: botón **Code** → **Download ZIP**) y descomprímelo
-donde quieras, por ejemplo en `Documentos\Valheim-mod`.
+- **VoltureTaming:** tenéis que tenerlo todos.
+- **QuickDeposit:** basta con que lo tenga quien lo usa. Lo de la comida cocinada solo funciona
+  si lo tiene el jugador que "se encarga" de esa estación de cocina (normalmente el que está más
+  cerca), así que lo mejor es que lo tengáis los dos.
 
-### 6. Dile dónde está tu juego (solo si hace falta)
+### Si algo no funciona
 
-Sáltate este paso si Valheim está en `C:\Program Files (x86)\Steam\steamapps\common\Valheim` y
-BepInEx está instalado a mano en esa carpeta.
+Abre `Valheim\BepInEx\LogOutput.log` y busca `QuickDeposit` o `VoltureTaming`. Si una
+actualización del juego rompe alguna función, aparece una línea que empieza por
+`Could not apply`; las demás funciones siguen funcionando.
 
-Si no, en la carpeta que has descomprimido:
+Los mods están compilados para **Valheim 0.221** con BepInEx 5. Si Valheim se actualiza y algo
+deja de funcionar, hay que recompilarlos.
 
-1. Copia `Environment.props.example` y llama a la copia `Environment.props`.
-2. Ábrela con el Bloc de notas.
-3. En `ValheimDir`, pon la carpeta del paso 1.
-4. Si usas r2modman, en `BepInExDir` pon la carpeta `BepInEx` de tu perfil.
-5. Guarda.
+## Compilar tú mismo (opcional)
 
-### 7. Compila
+Solo hace falta para cambiar el código o recompilar tras una actualización del juego.
 
-1. Abre la carpeta que has descomprimido en el Explorador de archivos (la que tiene este
-   `README.md` y `ValheimMods.sln`).
-2. Escribe `cmd` en la barra de direcciones y pulsa Enter. Se abre una consola en esa carpeta.
-3. Escribe:
+1. Instala BepInEx en el juego (paso 1 de arriba) y el **.NET SDK 8** o superior desde
+   [dotnet.microsoft.com/download](https://dotnet.microsoft.com/download).
+2. Descarga el repositorio (en GitHub: **Code** → **Download ZIP**) y descomprímelo.
+3. Si Valheim no está en `C:\Program Files (x86)\Steam\steamapps\common\Valheim`, o si usas
+   r2modman, copia `Environment.props.example` como `Environment.props` y pon tus rutas en
+   `ValheimDir` y `BepInExDir`.
+4. Abre una consola en esa carpeta (escribe `cmd` en la barra de direcciones del Explorador) y
+   ejecuta:
 
    ```
    dotnet build -c Release
    ```
 
-Al terminar debe poner `0 Error(s)` y estas dos líneas:
+Debe terminar con `0 Error(s)`. Los mods se copian solos a `BepInEx\plugins`.
 
-```
-QuickDeposit instalado en ...\BepInEx\plugins\QuickDeposit
-VoltureTaming instalado en ...\BepInEx\plugins\VoltureTaming
-```
-
-La compilación copia los mods sola a la carpeta de plugins de BepInEx. Si solo quieres uno de los
-dos, borra la carpeta del otro dentro de `BepInEx\plugins`.
-
-### 8. Juega
-
-Arranca el juego (con r2modman, con **Start modded**). Para comprobar que se han cargado, abre
-`BepInEx\LogOutput.log` y busca `QuickDeposit` y `VoltureTaming`. La configuración de cada mod
-aparece en `BepInEx\config` después de arrancar el juego una vez con ellos.
-
-### Multijugador
-
-- **QuickDeposit:** basta con que lo tenga quien lo usa. Lo de la comida cocinada solo funciona
-  si lo tiene el jugador que "se encarga" de esa estación de cocina (normalmente el que está más
-  cerca).
-- **VoltureTaming:** instaladlo todos los jugadores.
-
-### Si algo falla
-
-- `No encuentro Valheim en ...`: revisa `ValheimDir` en `Environment.props` (paso 6).
-- `No encuentro BepInEx en ...`: haz los pasos 2 y 3, o revisa `BepInExDir` si usas r2modman.
-- `dotnet` no se reconoce como comando: instala el SDK (paso 4) y abre una consola nueva.
-- Cualquier otro error: copia el texto completo del error para poder corregirlo.
-
-### Actualizar a una versión nueva
-
-Descarga el zip nuevo, copia en él tu `Environment.props` si lo creaste, y repite el paso 7.
+Si sale `No encuentro Valheim en ...` o `No encuentro BepInEx en ...`, revisa las rutas del
+paso 3.
