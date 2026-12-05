@@ -54,7 +54,7 @@ Consejo: mete una pieza de cada comida en tu cofre de comida y todo lo que cocin
 
 Lo que aún se está cocinando y lo que ya se ha quemado no se toca.
 
-## 3. Fabricar con materiales de los cofres
+## 3. Fabricar y construir con materiales de los cofres
 
 Al usar una mesa de trabajo, forja, caldero, mesa de preparación de comida, etc., el mod cuenta
 también los materiales de los cofres que están a menos de **20 m** de ti (configurable hasta
@@ -65,7 +65,17 @@ también los materiales de los cofres que están a menos de **20 m** de ti (conf
   más cercano.
 - También funciona al mejorar objetos.
 
-Construir con el martillo, el cultivador o la azada sigue usando solo tu inventario.
+**Construir con el martillo** (y el cultivador o la azada) también usa los cofres en la misma
+distancia:
+
+- En el menú del martillo, las piezas que puedes construir y las cantidades «tienes / necesitas»
+  incluyen lo que hay en los cofres.
+- Al colocar una pieza, primero se gasta tu inventario y lo que falte se coge del cofre más
+  cercano.
+- La distancia se mide desde donde estás tú, no desde la mesa de trabajo.
+
+Si usas Valheim Plus, desactiva su `[CraftFromChest]`: hace lo mismo (con un máximo de 50 m) y,
+con los dos a la vez, los materiales de los cofres se contarían dos veces.
 
 ## 4. Cosecha e imán
 
@@ -157,7 +167,8 @@ Las teclas usan los nombres de Unity: `LeftAlt`, `RightAlt`, `LeftControl`, `Lef
 | Opción | Por defecto | Qué hace |
 | --- | --- | --- |
 | `Enabled` | `true` | Las mesas de fabricación usan materiales de los cofres cercanos. |
-| `Range` | `20` | Distancia máxima desde ti a los cofres, en metros (1–100). |
+| `UseForBuilding` | `true` | Construir con el martillo usa materiales de los cofres cercanos. Funciona aunque `Enabled` esté en `false`. |
+| `Range` | `20` | Distancia máxima desde ti a los cofres, en metros (1–100). Vale para fabricar y para construir. |
 
 ### `[Harvest]`
 
@@ -215,8 +226,8 @@ copia sola a `BepInEx/plugins/QuickDeposit/`.
   segura en multijugador.
 - `Depositor.cs`: la tecla de guardar.
 - `CookedFoodCollector.cs`: guarda la comida en cuanto termina de cocinarse.
-- `CraftFromContainers.cs`: hace que las mesas de fabricación cuenten y gasten materiales de los
-  cofres.
+- `CraftFromContainers.cs`: hace que las mesas de fabricación y el martillo cuenten y gasten
+  materiales de los cofres.
 - `PickableTracker.cs`: lleva la cuenta de lo que se puede recoger (cultivos, bayas, setas…).
 - `Harvester.cs`: la tecla de cosecha y el imán.
 - `Sorter.cs`: la tecla de ordenar.

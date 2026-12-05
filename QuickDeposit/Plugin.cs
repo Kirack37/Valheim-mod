@@ -13,7 +13,7 @@ namespace QuickDeposit
     {
         public const string ModGuid = "kirack37.QuickDeposit";
         public const string ModName = "QuickDeposit";
-        public const string ModVersion = "1.3.1";
+        public const string ModVersion = "1.4.0";
 
         internal static ConfigEntry<KeyboardShortcut> DepositKey;
         internal static ConfigEntry<float> Range;
@@ -28,6 +28,7 @@ namespace QuickDeposit
         internal static ConfigEntry<bool> CookedFoodAnyContainer;
 
         internal static ConfigEntry<bool> CraftFromContainersEnabled;
+        internal static ConfigEntry<bool> BuildFromContainers;
         internal static ConfigEntry<float> CraftRange;
 
         internal static ConfigEntry<KeyboardShortcut> HarvestKey;
@@ -83,6 +84,9 @@ namespace QuickDeposit
             CraftFromContainersEnabled = Config.Bind("CraftFromContainers", "Enabled", true,
                 "If true, crafting stations (workbench, forge, cauldron, food preparation table...) also use " +
                 "materials from nearby containers. Materials in your inventory are always used first.");
+            BuildFromContainers = Config.Bind("CraftFromContainers", "UseForBuilding", true,
+                "If true, building with the hammer (and other build tools) also uses materials from nearby containers, " +
+                "within the same Range. Works even if Enabled is false. Materials in your inventory are always used first.");
             CraftRange = Config.Bind("CraftFromContainers", "Range", 20f,
                 new ConfigDescription("Maximum distance, in meters, from you to the containers whose materials can be used.",
                     new AcceptableValueRange<float>(1f, 100f)));

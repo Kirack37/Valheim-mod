@@ -15,13 +15,15 @@ namespace QuickDeposit
     {
         private const float CacheSeconds = 0.5f;
 
-        // Methods of the crafting panel. Outside them the player's inventory behaves as usual (building, eating...).
+        // Methods of the crafting panel. Building has its own scope below; anywhere else the player's inventory
+        // behaves as usual (eating, repairing, trading...).
         private static readonly HashSet<string> CraftingMethods = new HashSet<string>
         {
             "UpdateCraftingPanel", "UpdateRecipeList", "UpdateRecipe", "SetupRequirementList", "OnCraftPressed", "DoCrafting",
         };
 
         private static int s_craftingDepth;
+        private static int s_buildingDepth;
         private static List<Container> s_containers;
         private static float s_containersTime;
 
@@ -45,8 +47,9 @@ namespace QuickDeposit
 
         private static bool IsActiveFor(Inventory inventory)
         {
-            return s_craftingDepth > 0 && QuickDepositPlugin.CraftFromContainersEnabled.Value &&
-                   Player.m_localPlayer != null && inventory == Player.m_localPlayer.GetInventory();
+            bool inScope = (s_craftingDepth > 0 && QuickDepositPlugin.CraftFromContainersEnabled.Value) ||
+                           s_buildingDepth > 0;
+            return inScope && Player.m_localPlayer != null && inventory == Player.m_localPlayer.GetInventory();
         }
 
         private static List<Container> Containers(bool refresh)
@@ -88,6 +91,38 @@ namespace QuickDeposit
             private static void Finalizer()
             {
                 s_craftingDepth--;
+            }
+        }
+
+        // Building with the hammer: the piece menu (which pieces can be built, and the "have / need" amounts of the
+        // selected one) and placing a piece, which checks and then consumes its materials.
+        [HarmonyPatch]
+        private static class BuildingScope
+        {
+            private static IEnumerable<MethodBase> TargetMethods()
+            {
+                MethodBase placement = AccessTools.Method(typeof(Player), "UpdatePlacement");
+                MethodBase haveRequirements = AccessTools.Method(typeof(Player), nameof(Player.HaveRequirements),
+                    new[] { typeof(Piece), typeof(Player.RequirementMode) });
+                MethodBase pieceInfo = AccessTools.Method(typeof(Hud), "SetupPieceInfo");
+                return new[] { placement, haveRequirements, pieceInfo }.Where(method => method != null);
+            }
+
+            private static void Prefix(out bool __state)
+            {
+                __state = QuickDepositPlugin.BuildFromContainers.Value;
+                if (__state)
+                {
+                    s_buildingDepth++;
+                }
+            }
+
+            private static void Finalizer(bool __state)
+            {
+                if (__state)
+                {
+                    s_buildingDepth--;
+                }
             }
         }
 
