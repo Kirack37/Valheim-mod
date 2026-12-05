@@ -11,7 +11,7 @@ namespace VoltureTaming
     {
         public const string ModGuid = "kirack37.VoltureTaming";
         public const string ModName = "VoltureTaming";
-        public const string ModVersion = "1.0.0";
+        public const string ModVersion = "1.1.0";
 
         internal static ManualLogSource Log;
 
@@ -29,6 +29,15 @@ namespace VoltureTaming
         internal static ConfigEntry<bool> Commandable;
 
         internal static ConfigEntry<bool> LayEggs;
+
+        internal static ConfigEntry<bool> MooseEnabled;
+        internal static ConfigEntry<string> MoosePrefab;
+        internal static ConfigEntry<string> MooseCalfPrefab;
+        internal static ConfigEntry<string> MooseFood;
+        internal static ConfigEntry<float> MooseTamingTime;
+        internal static ConfigEntry<bool> MooseCommandable;
+        internal static ConfigEntry<bool> MooseBreeding;
+        internal static ConfigEntry<float> MooseGrowTime;
 
         private Harmony _harmony;
 
@@ -65,6 +74,28 @@ namespace VoltureTaming
 
             LayEggs = Config.Bind("Breeding", "LayEggs", true,
                 "If true, fed tamed voltures lay volture eggs, like hens. Needs [Taming] Enabled.");
+
+            MooseEnabled = Config.Bind("Moose", "Enabled", true,
+                "If true, the moose of the Deep North can be tamed by feeding it. Whatever the game already gives the " +
+                "moose (taming, food, breeding, saddle) is kept; the mod only adds what is missing.");
+            MoosePrefab = Config.Bind("Moose", "CreaturePrefab", "Moose",
+                "Prefab name of the moose. Only change it if a game update renames it.");
+            MooseCalfPrefab = Config.Bind("Moose", "CalfPrefab", "Moose_calf",
+                "Prefab name of the moose calf. Only change it if a game update renames it.");
+            MooseFood = Config.Bind("Moose", "Food",
+                "Barley,Flax,Carrot,Turnip,Onion,Cloudberry,Blueberries,Raspberry,Mushroom,MushroomYellow,Fiddleheadfern",
+                "Comma-separated prefab names of the items moose eat. Only used if the game gives the moose no food " +
+                "of its own. Names that do not exist are ignored.");
+            MooseTamingTime = Config.Bind("Moose", "TamingTime", 1800f,
+                new ConfigDescription("Seconds a fed, calm moose needs to become tamed. Only used if the game does " +
+                    "not make the moose tameable itself.", new AcceptableValueRange<float>(10f, 7200f)));
+            MooseCommandable = Config.Bind("Moose", "Commandable", true,
+                "If true, you can tell a tamed moose to follow you or stay (use key on it).");
+            MooseBreeding = Config.Bind("Moose", "Breeding", true,
+                "If true, two fed tamed moose close together have calves, and calves grow into tamed moose.");
+            MooseGrowTime = Config.Bind("Moose", "GrowTime", 3000f,
+                new ConfigDescription("Seconds a calf needs to grow into a moose (3000 = 50 minutes). Only used if " +
+                    "the game does not make calves grow up itself.", new AcceptableValueRange<float>(10f, 86400f)));
 
             // Patch each feature on its own, so a game update that breaks one of them does not disable the others.
             _harmony = new Harmony(ModGuid);

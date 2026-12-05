@@ -36,6 +36,21 @@ namespace VoltureTaming
             }
         }
 
+        /// <summary>
+        /// Finds a prefab by name, ignoring case if there is no exact match. Logs a warning if there is none.
+        /// </summary>
+        public static UnityEngine.GameObject FindPrefab(ZNetScene scene, string name)
+        {
+            UnityEngine.GameObject prefab = scene.GetPrefab(name) ??
+                scene.m_prefabs.FirstOrDefault(p => p != null && string.Equals(p.name, name, StringComparison.OrdinalIgnoreCase));
+            if (prefab == null)
+            {
+                VoltureTamingPlugin.Log.LogWarning($"Prefab '{name}' not found; check the names in the config.");
+            }
+
+            return prefab;
+        }
+
         /// <summary>Parses a comma-separated list of prefab names from the config.</summary>
         public static List<string> ParseNames(string names)
         {

@@ -1,4 +1,4 @@
-# VoltureTaming: cría y doma de buicanes (mod para Valheim)
+# VoltureTaming: cría y doma de buicanes y alces (mod para Valheim)
 
 En el juego normal, los buicanes (los buitres de las Tierras de Ceniza) no se pueden domar y
 sus huevos solo sirven para cocinar. Con este mod:
@@ -7,6 +7,8 @@ sus huevos solo sirven para cocinar. Con este mod:
    rato, sale un buicán ya domado.
 2. **Los buicanes salvajes se pueden domar** dándoles de comer, como a los lobos.
 3. **Los buicanes domados ponen huevos**, como las gallinas, así que puedes criarlos.
+4. **Los alces del Norte Profundo se pueden domar**, te siguen y crían cervatillos (ver
+   [Alces](#alces)).
 
 ## Incubar huevos
 
@@ -37,6 +39,26 @@ Si cuesta mucho, la forma segura de conseguir buicanes domados es incubar sus hu
 - **Ponen huevos:** si están bien alimentados, ponen huevos de buicán con las mismas reglas
   que las gallinas. Esos huevos se incuban igual que los demás.
 
+## Alces
+
+El alce del Norte Profundo (`Moose`) funciona como el jabalí:
+
+- **Domarlo:** deja comida en el suelo cerca de él (cebada, zanahorias, nabos, cebollas, bayas,
+  setas, helechos…), deja que coma y no dejes que te vea mientras se doma. Tarda **30 minutos**
+  (configurable). Verás los corazones cuando esté domado.
+- **Te sigue o se queda quieto:** pulsa la tecla de usar (E) sobre él.
+- **Cría:** dos alces domados, bien alimentados y juntos tienen un **cervatillo**, que nace
+  domado. A los **50 minutos** (configurable) se convierte en un alce adulto domado.
+
+**Lo que ya trae el juego se respeta.** El juego trae una silla de alce, así que puede que
+parte de esto ya exista sin el mod. El mod mira el alce al cargar el mundo y solo añade lo que
+le falta: si el juego ya le pone comida, tiempo de doma o crías, se quedan los del juego. La
+silla de montar es siempre la del juego; el mod no la toca. En `BepInEx/LogOutput.log` aparece una
+línea `Moose setup:` que dice qué ha añadido el mod y qué venía ya del juego.
+
+No he podido probarlo en el juego. Si el alce no come lo que le dejas, mira en el log la línea
+`Ignored unknown moose food` y cambia la lista `Food` de la sección `[Moose]`.
+
 ## Instalación
 
 La instalación está en el [README principal](../README.md#instalación). La primera vez que
@@ -65,13 +87,21 @@ aplican al volver a entrar en el mundo.
 | `Taming` | `TamingTime` | `600` | Segundos que tarda en domarse un buicán alimentado y tranquilo. |
 | `Taming` | `Commandable` | `true` | Permite decirles que te sigan o se queden quietos. |
 | `Breeding` | `LayEggs` | `true` | Los buicanes domados ponen huevos. Necesita `Taming` → `Enabled`. |
+| `Moose` | `Enabled` | `true` | Activa todo lo del alce. |
+| `Moose` | `CreaturePrefab` / `CalfPrefab` | `Moose` / `Moose_calf` | Nombres internos del alce y del cervatillo. Solo hay que cambiarlos si una actualización los renombra. |
+| `Moose` | `Food` | cultivos, bayas y setas | Lo que come. Solo se usa si el juego no le da comida propia. |
+| `Moose` | `TamingTime` | `1800` | Segundos para domarlo. Solo se usa si el juego no lo hace domable por sí mismo. |
+| `Moose` | `Commandable` | `true` | Permite decirle que te siga o se quede quieto. |
+| `Moose` | `Breeding` | `true` | Los alces domados crían cervatillos. |
+| `Moose` | `GrowTime` | `3000` | Segundos que tarda un cervatillo en hacerse adulto (3000 = 50 min). Solo se usa si el juego no lo hace crecer por sí mismo. |
 
 ## Si algo no funciona
 
-El mod copia la doma del lobo y la puesta de huevos de la gallina. Si una actualización del
+El mod copia la doma del lobo y la puesta de huevos de la gallina para el buicán, y la doma y
+la cría del jabalí para el alce. Si una actualización del
 juego cambia algo de lo que necesita, la parte afectada se desactiva y el motivo aparece en
 `BepInEx/LogOutput.log`, en un mensaje que empieza por `Could not apply` o que menciona
-`Volture`.
+`Volture` o `Moose`.
 
 ## Compilar desde el código
 
@@ -83,6 +113,7 @@ copia sola a `BepInEx/plugins/VoltureTaming/`.
 
 - `Plugin.cs`: plugin de BepInEx, configuración y aplicación de los parches.
 - `VoltureSetup.cs`: al cargar el mundo, hace domable al buicán y le enseña a poner huevos.
+- `MooseSetup.cs`: al cargar el mundo, añade al alce lo que le falte para domarse, seguirte y criar.
 - `EggHatcher.cs`: incubación de los huevos que hay en el suelo y texto al pasar el ratón.
 - `Incubation.cs`: reglas de la incubación (cuándo empieza, cuándo eclosiona, qué se muestra).
 - `PrefabTools.cs`: utilidades para copiar la configuración de otra criatura.
