@@ -39,10 +39,10 @@ Si cuesta mucho, la forma segura de conseguir buicanes domados es incubar sus hu
 
 ## Instalación
 
-1. Instala **BepInExPack Valheim** (desde Thunderstore o r2modman).
-2. Copia `VoltureTaming.dll` en `Valheim/BepInEx/plugins/VoltureTaming/`.
-3. Arranca el juego. La primera vez se crea el archivo de configuración
-   `Valheim/BepInEx/config/kirack37.VoltureTaming.cfg`.
+La instalación paso a paso está en el [README principal](../README.md#instalación-paso-a-paso).
+Al compilar, `VoltureTaming.dll` se copia solo a `BepInEx/plugins/VoltureTaming/`, y la primera
+vez que arrancas el juego se crea el archivo de configuración
+`BepInEx/config/kirack37.VoltureTaming.cfg`.
 
 **Multijugador:** instaladlo todos los jugadores. En Valheim, de cada animal y de cada huevo
 "se encarga" un solo jugador, normalmente el que está más cerca. Si ese jugador no tiene el
@@ -76,21 +76,9 @@ juego cambia algo de lo que necesita, la parte afectada se desactiva y el motivo
 
 ## Compilar desde el código
 
-Requisitos: [.NET SDK](https://dotnet.microsoft.com/download) 8 o superior, y Valheim con
-BepInEx instalado.
-
-1. Si Valheim no está en `C:\Program Files (x86)\Steam\steamapps\common\Valheim`, copia
-   `Environment.props.example` (en la raíz del repositorio) como `Environment.props` y pon tu
-   ruta en `ValheimDir`.
-2. Compila desde la raíz del repositorio:
-
-   ```
-   dotnet build -c Release
-   ```
-
-3. La DLL queda en `VoltureTaming/bin/Release/VoltureTaming.dll`. Si BepInEx está instalado en
-   la carpeta del juego, la compilación también la copia automáticamente a
-   `BepInEx/plugins/VoltureTaming/`.
+Ver [Instalación paso a paso](../README.md#instalación-paso-a-paso) en el README principal. La
+DLL queda en `VoltureTaming/bin/Release/VoltureTaming.dll` y, si se encuentra BepInEx, también se
+copia sola a `BepInEx/plugins/VoltureTaming/`.
 
 ## Estructura del código
 

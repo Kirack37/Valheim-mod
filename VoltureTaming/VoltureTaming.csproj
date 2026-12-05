@@ -1,43 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <!-- Optional per-machine overrides (e.g. ValheimDir). Copy Environment.props.example to Environment.props. -->
-  <Import Project="..\Environment.props" Condition="Exists('..\Environment.props')" />
-
+  <!-- Shared settings, game references and deployment live in Directory.Build.props/.targets at the repository root. -->
   <PropertyGroup>
-    <TargetFramework>net462</TargetFramework>
     <AssemblyName>VoltureTaming</AssemblyName>
     <RootNamespace>VoltureTaming</RootNamespace>
-    <LangVersion>latest</LangVersion>
-    <Nullable>disable</Nullable>
-    <GenerateDocumentationFile>false</GenerateDocumentationFile>
-    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
-    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
   </PropertyGroup>
-
-  <PropertyGroup>
-    <ValheimDir Condition="'$(ValheimDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Valheim</ValheimDir>
-    <ValheimManaged>$(ValheimDir)\valheim_Data\Managed</ValheimManaged>
-    <BepInExDir>$(ValheimDir)\BepInEx</BepInExDir>
-  </PropertyGroup>
-
-  <ItemGroup>
-    <!-- Lets the project build on machines without the .NET Framework targeting pack (Linux, macOS, CI). -->
-    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Reference Include="assembly_valheim" HintPath="$(ValheimManaged)\assembly_valheim.dll" Private="false" />
-    <Reference Include="UnityEngine" HintPath="$(ValheimManaged)\UnityEngine.dll" Private="false" />
-    <Reference Include="UnityEngine.CoreModule" HintPath="$(ValheimManaged)\UnityEngine.CoreModule.dll" Private="false" />
-    <Reference Include="BepInEx" HintPath="$(BepInExDir)\core\BepInEx.dll" Private="false" />
-    <Reference Include="0Harmony" HintPath="$(BepInExDir)\core\0Harmony.dll" Private="false" />
-  </ItemGroup>
-
-  <!-- Copies the built mod straight into the game's plugin folder when BepInEx is installed there. -->
-  <Target Name="DeployToValheim" AfterTargets="Build" Condition="Exists('$(BepInExDir)\plugins')">
-    <MakeDir Directories="$(BepInExDir)\plugins\VoltureTaming" />
-    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(BepInExDir)\plugins\VoltureTaming" />
-    <Message Importance="high" Text="VoltureTaming copied to $(BepInExDir)\plugins\VoltureTaming" />
-  </Target>
 
 </Project>

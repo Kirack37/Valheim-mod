@@ -1,6 +1,18 @@
 <Project>
+  <!--
+    Copia este archivo como Environment.props (en esta misma carpeta) y cambia las rutas por las de tu PC.
+    Solo hace falta si Valheim no está en C:\Program Files (x86)\Steam\steamapps\common\Valheim
+    o si usas r2modman.
+  -->
   <PropertyGroup>
-    <!-- Path to your Valheim installation (the folder that contains valheim.exe). -->
+    <!-- Carpeta donde está valheim.exe (Steam > Valheim > Administrar > Ver archivos locales). -->
     <ValheimDir>D:\SteamLibrary\steamapps\common\Valheim</ValheimDir>
+
+    <!--
+      Solo si usas r2modman u otro gestor de mods: la carpeta BepInEx de tu perfil, por ejemplo
+      C:\Users\TU_USUARIO\AppData\Roaming\r2modmanPlus-local\Valheim\profiles\Default\BepInEx
+      Si instalaste BepInEx a mano en la carpeta del juego, déjalo vacío.
+    -->
+    <BepInExDir></BepInExDir>
   </PropertyGroup>
 </Project>

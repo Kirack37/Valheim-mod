@@ -1,0 +1,18 @@
+<Project>
+
+  <!-- Stops early with a clear message when the game or BepInEx cannot be found. -->
+  <Target Name="CheckGameFolders" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(ValheimManaged)\assembly_valheim.dll')"
+           Text="No encuentro Valheim en '$(ValheimDir)'. Copia Environment.props.example como Environment.props y pon en ValheimDir la carpeta donde está valheim.exe." />
+    <Error Condition="!Exists('$(BepInExDir)\core\BepInEx.dll')"
+           Text="No encuentro BepInEx en '$(BepInExDir)'. Instala BepInExPack Valheim en la carpeta del juego y arranca el juego una vez. Si usas r2modman, pon en BepInExDir (dentro de Environment.props) la carpeta BepInEx de tu perfil." />
+  </Target>
+
+  <!-- Copies each built mod straight into the plugin folder of BepInEx. -->
+  <Target Name="DeployToValheim" AfterTargets="Build" Condition="Exists('$(BepInExDir)\plugins')">
+    <MakeDir Directories="$(BepInExDir)\plugins\$(AssemblyName)" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(BepInExDir)\plugins\$(AssemblyName)" />
+    <Message Importance="high" Text="$(AssemblyName) instalado en $(BepInExDir)\plugins\$(AssemblyName)" />
+  </Target>
+
+</Project>

@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Shared settings, game references and deployment live in Directory.Build.props/.targets at the repository root. -->
+  <PropertyGroup>
+    <AssemblyName>QuickDeposit</AssemblyName>
+    <RootNamespace>QuickDeposit</RootNamespace>
+  </PropertyGroup>
+
+</Project>

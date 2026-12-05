@@ -5,6 +5,8 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VoltureTaming", "VoltureTaming\VoltureTaming.csproj", "{D246F112-3321-4204-97E2-C2272E6A21D9}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QuickDeposit", "QuickDeposit\QuickDeposit.csproj", "{9B06AB3C-4BAE-4479-96A4-0FE0287E8EF7}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -18,5 +20,9 @@ Global
 		{D246F112-3321-4204-97E2-C2272E6A21D9}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D246F112-3321-4204-97E2-C2272E6A21D9}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{D246F112-3321-4204-97E2-C2272E6A21D9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9B06AB3C-4BAE-4479-96A4-0FE0287E8EF7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9B06AB3C-4BAE-4479-96A4-0FE0287E8EF7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9B06AB3C-4BAE-4479-96A4-0FE0287E8EF7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9B06AB3C-4BAE-4479-96A4-0FE0287E8EF7}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
