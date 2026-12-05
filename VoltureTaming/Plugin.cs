@@ -11,7 +11,7 @@ namespace VoltureTaming
     {
         public const string ModGuid = "kirack37.VoltureTaming";
         public const string ModName = "VoltureTaming";
-        public const string ModVersion = "1.1.0";
+        public const string ModVersion = "1.2.0";
 
         internal static ManualLogSource Log;
 
@@ -38,6 +38,9 @@ namespace VoltureTaming
         internal static ConfigEntry<bool> MooseCommandable;
         internal static ConfigEntry<bool> MooseBreeding;
         internal static ConfigEntry<float> MooseGrowTime;
+
+        internal static ConfigEntry<bool> PortalFollowers;
+        internal static ConfigEntry<float> PortalFollowRange;
 
         private Harmony _harmony;
 
@@ -96,6 +99,13 @@ namespace VoltureTaming
             MooseGrowTime = Config.Bind("Moose", "GrowTime", 3000f,
                 new ConfigDescription("Seconds a calf needs to grow into a moose (3000 = 50 minutes). Only used if " +
                     "the game does not make calves grow up itself.", new AcceptableValueRange<float>(10f, 86400f)));
+
+            PortalFollowers = Config.Bind("Portals", "TamedFollowersTeleport", true,
+                "If true, tamed creatures that are following you and are close when you go through a portal arrive " +
+                "with you (moose, voltures, wolves, boars, lox... any tamed creature).");
+            PortalFollowRange = Config.Bind("Portals", "Range", 15f,
+                new ConfigDescription("Maximum distance, in meters, from you to the followers that come along.",
+                    new AcceptableValueRange<float>(1f, 50f)));
 
             // Patch each feature on its own, so a game update that breaks one of them does not disable the others.
             _harmony = new Harmony(ModGuid);

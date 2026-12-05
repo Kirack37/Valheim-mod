@@ -3,7 +3,7 @@
 | Mod | Qué hace |
 | --- | --- |
 | [QuickDeposit](QuickDeposit/README.md) | Guardar en los cofres con una tecla, comida cocinada que se guarda sola, fabricar y construir con los materiales de los cofres, cosecha con imán, ordenar y buscador de cofres. |
-| [VoltureTaming](VoltureTaming/README.md) | Incubar huevos de buicán, domar buicanes y que los domados pongan huevos. Domar alces, que te sigan y que críen. |
+| [VoltureTaming](VoltureTaming/README.md) | Incubar huevos de buicán, domar buicanes y que los domados pongan huevos. Domar alces, que te sigan y que críen. Los animales domados que te siguen pasan contigo por los portales. |
 
 Cada mod explica en su README qué hace y cómo configurarlo.
 

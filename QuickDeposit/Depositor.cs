@@ -88,6 +88,12 @@ namespace QuickDeposit
                 return false;
             }
 
+            if (QuickDepositPlugin.IgnoreConsumables.Value &&
+                item.m_shared.m_itemType == ItemDrop.ItemData.ItemType.Consumable)
+            {
+                return false;
+            }
+
             if (GearTypes.Contains(item.m_shared.m_itemType))
             {
                 return false;

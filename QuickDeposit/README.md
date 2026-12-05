@@ -38,8 +38,10 @@ el hacha se queda contigo.
 - Lo que llevas equipado.
 - Lo que está en la barra rápida (la primera fila del inventario), salvo que lo cambies en la
   configuración.
+- La comida, los hidromieles y las pociones, estén donde estén, salvo que lo cambies en la
+  configuración (`IgnoreConsumables`).
 
-Las flechas, la comida, las pociones, los materiales y los trofeos sí se guardan.
+Las flechas, los materiales y los trofeos sí se guardan.
 
 ## 2. Comida cocinada automática
 
@@ -147,6 +149,7 @@ vez que arrancas el juego con el mod. Los cambios se aplican al volver a entrar 
 | `Range` | `10` | Distancia máxima a los cofres, en metros (1–50). |
 | `FillEmptySlots` | `true` | Con `false`, solo se completan los montones que ya hay; no se usan huecos libres. |
 | `IgnoreHotbar` | `true` | No guarda lo que está en la barra rápida. |
+| `IgnoreConsumables` | `true` | No guarda comida, hidromieles ni pociones, estén donde estén. |
 | `OnlyPlayerBuiltContainers` | `true` | Solo usa cofres construidos por jugadores. Afecta a todas las funciones de cofres. |
 | `IncludeCartsAndShips` | `false` | Con `true`, también usa carros y barcos. Afecta a todas las funciones de cofres. |
 | `ExcludedItems` | vacío | Objetos que nunca se guardan, por nombre interno y separados por comas. Ejemplo: `Coins,Resin`. |

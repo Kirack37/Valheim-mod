@@ -9,6 +9,8 @@ sus huevos solo sirven para cocinar. Con este mod:
 3. **Los buicanes domados ponen huevos**, como las gallinas, así que puedes criarlos.
 4. **Los alces del Norte Profundo se pueden domar**, te siguen y crían cervatillos (ver
    [Alces](#alces)).
+5. **Los animales domados que te siguen pasan contigo por los portales** (ver
+   [Portales](#portales)).
 
 ## Incubar huevos
 
@@ -59,6 +61,20 @@ línea `Moose setup:` que dice qué ha añadido el mod y qué venía ya del jueg
 No he podido probarlo en el juego. Si el alce no come lo que le dejas, mira en el log la línea
 `Ignored unknown moose food` y cambia la lista `Food` de la sección `[Moose]`.
 
+## Portales
+
+En el juego normal, los portales solo transportan jugadores y tus animales se quedan al otro
+lado. Con el mod, cuando cruzas un portal, los animales domados que **te están siguiendo** (los
+que mandaste seguirte con E) y están a **15 m** o menos aparecen a tu lado al llegar. Vale para
+cualquier animal domado: alces, buicanes, lobos, jabalíes, lueys, cenicerdos…
+
+- Los que están quietos («quédate») o siguen a otro jugador no vienen.
+- Si el portal está bloqueado y te devuelve al sitio, ellos tampoco se mueven.
+- En `BepInEx/LogOutput.log` aparece cuántos han pasado contigo.
+
+No he podido probarlo en el juego. Si alguno no aparece al llegar, aléjate unos pasos y vuelve
+(para que el juego lo cargue) y, si sigue sin aparecer, pásame el log.
+
 ## Instalación
 
 La instalación está en el [README principal](../README.md#instalación). La primera vez que
@@ -93,6 +109,8 @@ aplican al volver a entrar en el mundo.
 | `Moose` | `TamingTime` | `1800` | Segundos para domarlo. Solo se usa si el juego no lo hace domable por sí mismo. |
 | `Moose` | `Commandable` | `true` | Permite decirle que te siga o se quede quieto. |
 | `Moose` | `Breeding` | `true` | Los alces domados crían cervatillos. |
+| `Portals` | `TamedFollowersTeleport` | `true` | Los animales domados que te siguen pasan contigo por los portales. |
+| `Portals` | `Range` | `15` | Distancia máxima, en metros, a la que tienen que estar para venir contigo (1–50). |
 | `Moose` | `GrowTime` | `3000` | Segundos que tarda un cervatillo en hacerse adulto (3000 = 50 min). Solo se usa si el juego no lo hace crecer por sí mismo. |
 
 ## Si algo no funciona
@@ -114,6 +132,7 @@ copia sola a `BepInEx/plugins/VoltureTaming/`.
 - `Plugin.cs`: plugin de BepInEx, configuración y aplicación de los parches.
 - `VoltureSetup.cs`: al cargar el mundo, hace domable al buicán y le enseña a poner huevos.
 - `MooseSetup.cs`: al cargar el mundo, añade al alce lo que le falte para domarse, seguirte y criar.
+- `PortalFollowers.cs`: lleva contigo por los portales a los animales domados que te siguen.
 - `EggHatcher.cs`: incubación de los huevos que hay en el suelo y texto al pasar el ratón.
 - `Incubation.cs`: reglas de la incubación (cuándo empieza, cuándo eclosiona, qué se muestra).
 - `PrefabTools.cs`: utilidades para copiar la configuración de otra criatura.

@@ -13,12 +13,13 @@ namespace QuickDeposit
     {
         public const string ModGuid = "kirack37.QuickDeposit";
         public const string ModName = "QuickDeposit";
-        public const string ModVersion = "1.4.0";
+        public const string ModVersion = "1.5.0";
 
         internal static ConfigEntry<KeyboardShortcut> DepositKey;
         internal static ConfigEntry<float> Range;
         internal static ConfigEntry<bool> FillEmptySlots;
         internal static ConfigEntry<bool> IgnoreHotbar;
+        internal static ConfigEntry<bool> IgnoreConsumables;
         internal static ConfigEntry<bool> OnlyPlayerBuiltContainers;
         internal static ConfigEntry<bool> IncludeCartsAndShips;
         internal static ConfigEntry<string> ExcludedItems;
@@ -62,6 +63,8 @@ namespace QuickDeposit
                 "If false, only existing stacks are topped up.");
             IgnoreHotbar = Config.Bind("General", "IgnoreHotbar", true,
                 "If true, items in the hotbar (first inventory row) are never stored.");
+            IgnoreConsumables = Config.Bind("General", "IgnoreConsumables", true,
+                "If true, food, meads and potions are never stored by the deposit key, wherever they are in your inventory.");
             OnlyPlayerBuiltContainers = Config.Bind("General", "OnlyPlayerBuiltContainers", true,
                 "If true, only containers built by players are used (dungeon and world chests are ignored). " +
                 "Applies to every feature of the mod.");
