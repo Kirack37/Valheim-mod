@@ -1,0 +1,94 @@
+using System;
+using BepInEx;
+using BepInEx.Configuration;
+using BepInEx.Logging;
+using HarmonyLib;
+
+namespace VoltureTaming
+{
+    [BepInPlugin(ModGuid, ModName, ModVersion)]
+    public class VoltureTamingPlugin : BaseUnityPlugin
+    {
+        public const string ModGuid = "kirack37.VoltureTaming";
+        public const string ModName = "VoltureTaming";
+        public const string ModVersion = "1.0.0";
+
+        internal static ManualLogSource Log;
+
+        internal static ConfigEntry<string> CreaturePrefab;
+        internal static ConfigEntry<string> EggPrefab;
+
+        internal static ConfigEntry<bool> HatchEggs;
+        internal static ConfigEntry<float> HatchTime;
+        internal static ConfigEntry<bool> HatchRequiresHeat;
+        internal static ConfigEntry<bool> HatchTamed;
+
+        internal static ConfigEntry<bool> TamingEnabled;
+        internal static ConfigEntry<string> TamingFood;
+        internal static ConfigEntry<float> TamingTime;
+        internal static ConfigEntry<bool> Commandable;
+
+        internal static ConfigEntry<bool> LayEggs;
+
+        private Harmony _harmony;
+
+        private void Awake()
+        {
+            Log = Logger;
+
+            CreaturePrefab = Config.Bind("General", "CreaturePrefab", "Volture",
+                "Prefab name of the volture. Only change it if a game update renames it.");
+            EggPrefab = Config.Bind("General", "EggPrefab", "VoltureEgg",
+                "Prefab name of the volture egg. Only change it if a game update renames it.");
+
+            HatchEggs = Config.Bind("Eggs", "Hatch", true,
+                "If true, a volture egg dropped on the ground next to a fire hatches into a volture.");
+            HatchTime = Config.Bind("Eggs", "HatchTime", 1800f,
+                new ConfigDescription("Seconds an egg must stay warm before it hatches (1800 = 30 minutes).",
+                    new AcceptableValueRange<float>(10f, 86400f)));
+            HatchRequiresHeat = Config.Bind("Eggs", "RequireHeat", true,
+                "If true, the egg only incubates next to a fire (campfire, hearth, brazier...). If the heat goes " +
+                "away, incubation starts over.");
+            HatchTamed = Config.Bind("Eggs", "HatchTamed", true,
+                "If true, the volture that hatches is already tamed.");
+
+            TamingEnabled = Config.Bind("Taming", "Enabled", true,
+                "If true, wild voltures can be tamed by feeding them, like wolves.");
+            TamingFood = Config.Bind("Taming", "Food",
+                "RawMeat,DeerMeat,NeckTail,WolfMeat,LoxMeat,SerpentMeat,BugMeat,HareMeat,ChickenMeat,AsksvinMeat,VoltureMeat",
+                "Comma-separated prefab names of the items voltures eat. Names that do not exist are ignored.");
+            TamingTime = Config.Bind("Taming", "TamingTime", 600f,
+                new ConfigDescription("Seconds a fed, calm volture needs to become tamed.",
+                    new AcceptableValueRange<float>(10f, 7200f)));
+            Commandable = Config.Bind("Taming", "Commandable", true,
+                "If true, you can tell a tamed volture to follow you or stay (use key on it).");
+
+            LayEggs = Config.Bind("Breeding", "LayEggs", true,
+                "If true, fed tamed voltures lay volture eggs, like hens. Needs [Taming] Enabled.");
+
+            // Patch each feature on its own, so a game update that breaks one of them does not disable the others.
+            _harmony = new Harmony(ModGuid);
+            foreach (Type type in AccessTools.GetTypesFromAssembly(typeof(VoltureTamingPlugin).Assembly))
+            {
+                try
+                {
+                    _harmony.CreateClassProcessor(type).Patch();
+                }
+                catch (Exception e)
+                {
+                    Logger.LogError($"Could not apply {type.FullName}, that feature is disabled: {e}");
+                }
+            }
+        }
+
+        private void OnDestroy()
+        {
+            _harmony?.UnpatchSelf();
+        }
+
+        internal static bool IsSpanish()
+        {
+            return Localization.instance != null && Localization.instance.GetSelectedLanguage() == "Spanish";
+        }
+    }
+}

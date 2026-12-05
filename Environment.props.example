@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <!-- Path to your Valheim installation (the folder that contains valheim.exe). -->
+    <ValheimDir>D:\SteamLibrary\steamapps\common\Valheim</ValheimDir>
+  </PropertyGroup>
+</Project>
