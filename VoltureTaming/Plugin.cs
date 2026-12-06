@@ -11,7 +11,7 @@ namespace VoltureTaming
     {
         public const string ModGuid = "kirack37.VoltureTaming";
         public const string ModName = "VoltureTaming";
-        public const string ModVersion = "1.2.0";
+        public const string ModVersion = "1.2.1";
 
         internal static ManualLogSource Log;
 

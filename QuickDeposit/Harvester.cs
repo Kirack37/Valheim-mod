@@ -60,6 +60,16 @@ namespace QuickDeposit
                     continue;
                 }
 
+                // Decorations a player placed by hand. Crops grow into a new object without a builder, so they still count.
+                if (QuickDepositPlugin.IgnorePlayerPlacedPickables.Value)
+                {
+                    Piece piece = pickable.GetComponent<Piece>();
+                    if (piece != null && piece.IsPlacedByPlayer())
+                    {
+                        continue;
+                    }
+                }
+
                 // Same rule as building or opening chests: respect wards you have no access to.
                 if (!PrivateArea.CheckAccess(pickable.transform.position, 0f, false, false))
                 {

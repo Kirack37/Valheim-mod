@@ -98,6 +98,10 @@ atrae nada.
 Ojo: los cultivos plantados hay que volver a plantarlos, igual que al recogerlos a mano. Si no
 quieres que coja piedras o ramas, añádelas a `ExcludedPickables`.
 
+**Los adornos no se tocan:** lo que hayas plantado a mano como decoración (dientes de león, setas,
+arbustos de bayas… puestos con mods como PlantEverything) no se cosecha. Los cultivos que crecen
+de semillas sí. Si quieres que también coseche lo plantado a mano, pon `IgnorePlayerPlaced = false`.
+
 ## 5. Ordenar
 
 Al pulsar Alt izquierdo + O:
@@ -187,6 +191,7 @@ Las teclas usan los nombres de Unity: `LeftAlt`, `RightAlt`, `LeftControl`, `Lef
 | `HarvestPickables` | `true` | Con `false`, la tecla solo activa el imán. |
 | `HarvestRange` | `15` | Distancia máxima de lo que se cosecha, en metros (1–50). |
 | `ExcludedPickables` | vacío | Lo que nunca se cosecha. Ejemplo: `Pickable_Stone,Pickable_Branch`. |
+| `IgnorePlayerPlaced` | `true` | No cosecha lo que un jugador ha plantado a mano como adorno (dientes de león, setas, arbustos…). Los cultivos de semillas se cosechan igual. |
 | `MagnetRange` | `20` | Distancia desde la que el imán atrae objetos, en metros (2–50). |
 | `MagnetDuration` | `10` | Segundos que dura el imán (1–120). |
 

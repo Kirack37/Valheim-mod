@@ -13,7 +13,7 @@ namespace QuickDeposit
     {
         public const string ModGuid = "kirack37.QuickDeposit";
         public const string ModName = "QuickDeposit";
-        public const string ModVersion = "1.6.0";
+        public const string ModVersion = "1.6.1";
 
         internal static ConfigEntry<KeyboardShortcut> DepositKey;
         internal static ConfigEntry<float> Range;
@@ -36,6 +36,7 @@ namespace QuickDeposit
         internal static ConfigEntry<bool> HarvestPickables;
         internal static ConfigEntry<float> HarvestRange;
         internal static ConfigEntry<string> ExcludedPickables;
+        internal static ConfigEntry<bool> IgnorePlayerPlacedPickables;
         internal static ConfigEntry<float> MagnetRange;
         internal static ConfigEntry<float> MagnetDuration;
 
@@ -107,6 +108,9 @@ namespace QuickDeposit
             ExcludedPickables = Config.Bind("Harvest", "ExcludedPickables", "",
                 "Comma-separated prefab names of pickables that must never be harvested, " +
                 "e.g. 'Pickable_Stone,Pickable_Branch'.");
+            IgnorePlayerPlacedPickables = Config.Bind("Harvest", "IgnorePlayerPlaced", true,
+                "If true, the harvest key skips pickables a player placed by hand (dandelions, mushrooms, berry bushes... " +
+                "planted as decoration with mods such as PlantEverything). Crops grown from seeds are still harvested.");
             MagnetRange = Config.Bind("Harvest", "MagnetRange", 20f,
                 new ConfigDescription("While the magnet is on, items lying within this distance, in meters, fly to you " +
                                       "(as long as you can carry them).",

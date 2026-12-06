@@ -14,8 +14,10 @@ sus huevos solo sirven para cocinar. Con este mod:
 
 ## Incubar huevos
 
-1. Suelta **un solo huevo** en el suelo (si sueltas varios juntos, se quedan en un montón y no
-   se incuban).
+1. Suelta los huevos **de uno en uno** en el suelo. El mod evita que el juego los junte solos en un
+   montón (lo hace cuando hay muchos objetos tirados cerca), porque un montón no se incuba. Si
+   alguno ya se juntó, cógelo y vuelve a soltarlos de uno en uno.
+   Los huevos no se recogen solos al pasar ni con el imán: cógelos con la tecla de usar (E).
 2. Ponlo **junto a un fuego**: hoguera, chimenea, brasero… Igual que los huevos de gallina.
 3. Espera **30 minutos** (configurable). Al pasar el ratón por encima del huevo verás cuánto le
    falta, o qué le falta para empezar.

@@ -90,6 +90,12 @@ namespace VoltureTaming
                     __instance.GetComponent("EggGrow") == null && __instance.GetComponent<EggHatcher>() == null)
                 {
                     __instance.gameObject.AddComponent<EggHatcher>();
+
+                    // When a loaded area holds many dropped items, the game merges nearby identical items into one
+                    // stack, which would stop eggs placed one by one from incubating. Eggs are also left out of auto
+                    // pickup (and so of item magnets), like chicken eggs: pick them up with the use key.
+                    __instance.m_itemData.m_shared.m_autoStack = false;
+                    __instance.m_autoPickup = false;
                 }
             }
         }
