@@ -13,7 +13,7 @@ namespace QuickDeposit
     {
         public const string ModGuid = "kirack37.QuickDeposit";
         public const string ModName = "QuickDeposit";
-        public const string ModVersion = "1.7.0";
+        public const string ModVersion = "1.7.1";
 
         internal static ConfigEntry<KeyboardShortcut> DepositKey;
         internal static ConfigEntry<float> Range;

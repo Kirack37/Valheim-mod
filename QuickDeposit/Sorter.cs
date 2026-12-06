@@ -101,7 +101,15 @@ namespace QuickDeposit
             }
 
             // Refreshes the weight and the screen, and saves the container.
-            InventoryChanged?.Invoke(inventory, null);
+            if (InventoryChanged != null)
+            {
+                // Its optional parameters change between game versions: pass their default values, whatever they are.
+                object[] args = InventoryChanged.GetParameters()
+                    .Select(parameter => parameter.HasDefaultValue ? parameter.DefaultValue :
+                        parameter.ParameterType.IsValueType ? Activator.CreateInstance(parameter.ParameterType) : null)
+                    .ToArray();
+                InventoryChanged.Invoke(inventory, args);
+            }
         }
 
         private static void MergeStacks(Inventory inventory, List<ItemDrop.ItemData> items)

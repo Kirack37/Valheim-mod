@@ -54,6 +54,11 @@ El alce del Norte Profundo (`Moose`) funciona como el jabalí:
 - **Cría:** dos alces domados, bien alimentados y juntos tienen un **cervatillo**, que nace
   domado. A los **50 minutos** (configurable) se convierte en un alce adulto domado.
 
+**En Valheim 1.0.32 el juego ya trae casi todo:** el log de la primera partida con el mod dice que
+el alce ya era domable, ya criaba y los cervatillos ya crecían, y que come lo que el juego le da.
+Lo que añade el mod es que **te siga o se quede quieto con E** (y que pase contigo por los
+portales, ver más abajo).
+
 **Lo que ya trae el juego se respeta.** El juego trae una silla de alce, así que puede que
 parte de esto ya exista sin el mod. El mod mira el alce al cargar el mundo y solo añade lo que
 le falta: si el juego ya le pone comida, tiempo de doma o crías, se quedan los del juego. La
