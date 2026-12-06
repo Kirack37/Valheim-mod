@@ -13,7 +13,7 @@ namespace QuickDeposit
     {
         public const string ModGuid = "kirack37.QuickDeposit";
         public const string ModName = "QuickDeposit";
-        public const string ModVersion = "1.6.1";
+        public const string ModVersion = "1.7.0";
 
         internal static ConfigEntry<KeyboardShortcut> DepositKey;
         internal static ConfigEntry<float> Range;
@@ -37,6 +37,8 @@ namespace QuickDeposit
         internal static ConfigEntry<float> HarvestRange;
         internal static ConfigEntry<string> ExcludedPickables;
         internal static ConfigEntry<bool> IgnorePlayerPlacedPickables;
+        internal static ConfigEntry<string> PatchKinds;
+        internal static ConfigEntry<float> PatchRadius;
         internal static ConfigEntry<float> MagnetRange;
         internal static ConfigEntry<float> MagnetDuration;
 
@@ -111,6 +113,15 @@ namespace QuickDeposit
             IgnorePlayerPlacedPickables = Config.Bind("Harvest", "IgnorePlayerPlaced", true,
                 "If true, the harvest key skips pickables a player placed by hand (dandelions, mushrooms, berry bushes... " +
                 "planted as decoration with mods such as PlantEverything). Crops grown from seeds are still harvested.");
+            PatchKinds = Config.Bind("Harvest", "PatchKinds", "berry,mushroom",
+                "Comma-separated pieces of prefab names. Pickables a player placed by hand whose name contains one of " +
+                "them (berry bushes, mushrooms...) ARE harvested when they are planted in a patch of several rows, and " +
+                "left alone when they are on their own or in a single row (decoration). Other hand-placed pickables " +
+                "are never harvested while IgnorePlayerPlaced is true.");
+            PatchRadius = Config.Bind("Harvest", "PatchRadius", 3f,
+                new ConfigDescription("Distance, in meters, within which plants count as neighbors when deciding whether " +
+                    "they form a patch or a row. Raise it if your plants are planted far apart.",
+                    new AcceptableValueRange<float>(1f, 10f)));
             MagnetRange = Config.Bind("Harvest", "MagnetRange", 20f,
                 new ConfigDescription("While the magnet is on, items lying within this distance, in meters, fly to you " +
                                       "(as long as you can carry them).",

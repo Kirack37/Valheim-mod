@@ -19,6 +19,11 @@ namespace QuickDeposit
 
         private static readonly FieldInfo PickedField = AccessTools.Field(typeof(Pickable), "m_picked");
 
+        // A planted patch: the plants around one spread clearly in two directions, not just along a row.
+        private const int MinPatchPlants = 3;
+        private const float MinPatchWidth = 0.3f;
+        private const float MinPatchWidthRatio = 0.35f;
+
         private static Player s_magnetPlayer;
         private static float s_originalRange;
         private static float s_magnetEndTime;
@@ -47,6 +52,12 @@ namespace QuickDeposit
         /// <summary>Picks every ready pickable, exactly as if the player used it, and returns how many were picked.</summary>
         internal static int Harvest(Player player, IEnumerable<Pickable> pickables, HashSet<string> excluded)
         {
+            List<string> patchKinds = QuickDepositPlugin.ParseNames(QuickDepositPlugin.PatchKinds.Value).ToList();
+            List<Vector3> patchPlants = PickableTracker.Pickables
+                .Where(pickable => IsPlacedByPlayer(pickable) && IsPatchKind(pickable, patchKinds))
+                .Select(pickable => pickable.transform.position)
+                .ToList();
+
             int harvested = 0;
             foreach (Pickable pickable in pickables.ToList())
             {
@@ -61,13 +72,13 @@ namespace QuickDeposit
                 }
 
                 // Decorations a player placed by hand. Crops grow into a new object without a builder, so they still count.
-                if (QuickDepositPlugin.IgnorePlayerPlacedPickables.Value)
+                // Berry bushes, mushrooms... planted in a patch are a small farm and are harvested; alone or in a single
+                // row they are decoration.
+                if (QuickDepositPlugin.IgnorePlayerPlacedPickables.Value && IsPlacedByPlayer(pickable) &&
+                    !(IsPatchKind(pickable, patchKinds) &&
+                      InPatch(pickable.transform.position, patchPlants, QuickDepositPlugin.PatchRadius.Value)))
                 {
-                    Piece piece = pickable.GetComponent<Piece>();
-                    if (piece != null && piece.IsPlacedByPlayer())
-                    {
-                        continue;
-                    }
+                    continue;
                 }
 
                 // Same rule as building or opening chests: respect wards you have no access to.
@@ -122,6 +133,44 @@ namespace QuickDeposit
             }
 
             s_magnetPlayer = null;
+        }
+
+        private static bool IsPlacedByPlayer(Pickable pickable)
+        {
+            Piece piece = pickable.GetComponent<Piece>();
+            return piece != null && piece.IsPlacedByPlayer();
+        }
+
+        private static bool IsPatchKind(Pickable pickable, List<string> kinds)
+        {
+            string name = PrefabName(pickable);
+            return kinds.Any(kind => name.IndexOf(kind, StringComparison.OrdinalIgnoreCase) >= 0);
+        }
+
+        /// <summary>
+        /// True if the plants within <paramref name="radius"/> of <paramref name="position"/> spread in two directions
+        /// (a patch of several rows), false if they are alone or lie along one row, straight or curved.
+        /// </summary>
+        internal static bool InPatch(Vector3 position, List<Vector3> plants, float radius)
+        {
+            var near = plants.Where(plant => Vector2.Distance(new Vector2(plant.x, plant.z), new Vector2(position.x, position.z)) <= radius)
+                .ToList();
+            if (near.Count < MinPatchPlants)
+            {
+                return false;
+            }
+
+            // Spread along the two main directions of the group (square roots of the covariance eigenvalues).
+            float meanX = near.Average(plant => plant.x);
+            float meanZ = near.Average(plant => plant.z);
+            float xx = near.Average(plant => (plant.x - meanX) * (plant.x - meanX));
+            float zz = near.Average(plant => (plant.z - meanZ) * (plant.z - meanZ));
+            float xz = near.Average(plant => (plant.x - meanX) * (plant.z - meanZ));
+            float half = (xx + zz) / 2f;
+            float delta = Mathf.Sqrt((xx - zz) * (xx - zz) / 4f + xz * xz);
+            float narrow = Mathf.Sqrt(Mathf.Max(half - delta, 0f));
+            float wide = Mathf.Sqrt(half + delta);
+            return narrow >= MinPatchWidth && narrow >= MinPatchWidthRatio * wide;
         }
 
         private static string PrefabName(Pickable pickable)

@@ -98,9 +98,16 @@ atrae nada.
 Ojo: los cultivos plantados hay que volver a plantarlos, igual que al recogerlos a mano. Si no
 quieres que coja piedras o ramas, añádelas a `ExcludedPickables`.
 
-**Los adornos no se tocan:** lo que hayas plantado a mano como decoración (dientes de león, setas,
-arbustos de bayas… puestos con mods como PlantEverything) no se cosecha. Los cultivos que crecen
-de semillas sí. Si quieres que también coseche lo plantado a mano, pon `IgnorePlayerPlaced = false`.
+**Los adornos no se tocan.** Con lo que hayas plantado a mano (con mods como PlantEverything):
+
+- **Arbustos de bayas y setas:** se cosechan si están plantados **en bloque** (un cuadrado, dos o
+  más filas: un huerto). Si están **solos o en una sola fila** (recta o curva, como un borde de
+  camino), son adorno y no se tocan. En la esquina de un borde en forma de L puede cosecharse
+  alguna planta suelta.
+- **Todo lo demás plantado a mano** (dientes de león, flores, cardos…): nunca se cosecha.
+- **Los cultivos que crecen de semillas** (zanahorias, nabos, cebada…): se cosechan siempre.
+
+Si quieres que coseche todo lo plantado a mano, pon `IgnorePlayerPlaced = false`.
 
 ## 5. Ordenar
 
@@ -191,7 +198,9 @@ Las teclas usan los nombres de Unity: `LeftAlt`, `RightAlt`, `LeftControl`, `Lef
 | `HarvestPickables` | `true` | Con `false`, la tecla solo activa el imán. |
 | `HarvestRange` | `15` | Distancia máxima de lo que se cosecha, en metros (1–50). |
 | `ExcludedPickables` | vacío | Lo que nunca se cosecha. Ejemplo: `Pickable_Stone,Pickable_Branch`. |
-| `IgnorePlayerPlaced` | `true` | No cosecha lo que un jugador ha plantado a mano como adorno (dientes de león, setas, arbustos…). Los cultivos de semillas se cosechan igual. |
+| `IgnorePlayerPlaced` | `true` | No cosecha lo que un jugador ha plantado a mano como adorno, salvo lo de `PatchKinds` plantado en bloque. Los cultivos de semillas se cosechan igual. |
+| `PatchKinds` | `berry,mushroom` | Trozos de nombre de lo plantado a mano que sí se cosecha cuando está en bloque (arbustos de bayas y setas). |
+| `PatchRadius` | `3` | Distancia en metros a la que se miran las plantas vecinas para saber si es un bloque o una fila. Súbelo si plantas muy separado. |
 | `MagnetRange` | `20` | Distancia desde la que el imán atrae objetos, en metros (2–50). |
 | `MagnetDuration` | `10` | Segundos que dura el imán (1–120). |
 
