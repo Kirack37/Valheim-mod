@@ -44,7 +44,8 @@ namespace QuickDeposit
             bool sortPlayer = QuickDepositPlugin.SortPlayerInventory.Value;
             if (sortPlayer)
             {
-                Sort(player.GetInventory(), QuickDepositPlugin.SortHotbar.Value ? 0 : 1);
+                Sort(player.GetInventory(), QuickDepositPlugin.SortHotbar.Value ? 0 : 1,
+                    ParseKinds(QuickDepositPlugin.SortKeepInPlace.Value));
             }
 
             string message;
@@ -64,10 +65,17 @@ namespace QuickDeposit
             player.Message(MessageHud.MessageType.TopLeft, message);
         }
 
-        /// <summary>Joins partial stacks and places the items from <paramref name="firstRow"/> on, in sorted order.</summary>
-        internal static void Sort(Inventory inventory, int firstRow)
+        /// <summary>
+        /// Joins partial stacks and places the items from <paramref name="firstRow"/> on, in sorted order. Items of the
+        /// kinds in <paramref name="keepInPlace"/> are not touched, and the rest flow around them.
+        /// </summary>
+        internal static void Sort(Inventory inventory, int firstRow, HashSet<string> keepInPlace = null)
         {
-            List<ItemDrop.ItemData> items = inventory.GetAllItems().Where(item => item.m_gridPos.y >= firstRow).ToList();
+            List<ItemDrop.ItemData> inRows = inventory.GetAllItems().Where(item => item.m_gridPos.y >= firstRow).ToList();
+            var occupied = new HashSet<Vector2i>(inRows
+                .Where(item => keepInPlace != null && keepInPlace.Contains(KindOf(item)))
+                .Select(item => item.m_gridPos));
+            List<ItemDrop.ItemData> items = inRows.Where(item => !occupied.Contains(item.m_gridPos)).ToList();
             if (items.Count == 0)
             {
                 return;
@@ -76,11 +84,20 @@ namespace QuickDeposit
             MergeStacks(inventory, items);
             items.Sort(Compare);
 
-            // The items already fitted in these rows, and merging only makes them fewer.
+            // Every item already had its own slot in these rows, and merging only makes them fewer, so they all fit.
             int width = inventory.GetWidth();
-            for (int i = 0; i < items.Count; i++)
+            int slot = firstRow * width;
+            foreach (ItemDrop.ItemData item in items)
             {
-                items[i].m_gridPos = new Vector2i(i % width, firstRow + i / width);
+                Vector2i position;
+                do
+                {
+                    position = new Vector2i(slot % width, slot / width);
+                    slot++;
+                }
+                while (occupied.Contains(position));
+
+                item.m_gridPos = position;
             }
 
             // Refreshes the weight and the screen, and saves the container.
@@ -156,6 +173,40 @@ namespace QuickDeposit
             }
 
             return true;
+        }
+
+        private static HashSet<string> ParseKinds(string kinds)
+        {
+            return new HashSet<string>(kinds.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)
+                .Select(kind => kind.Trim())
+                .Where(kind => kind.Length > 0), StringComparer.OrdinalIgnoreCase);
+        }
+
+        /// <summary>The kind of an item, as named in the KeepInPlace option.</summary>
+        private static string KindOf(ItemDrop.ItemData item)
+        {
+            ItemDrop.ItemData.ItemType type = item.m_shared.m_itemType;
+            if (Depositor.GearTypes.Contains(type) || (item.IsEquipable() && item.m_shared.m_maxStackSize <= 1))
+            {
+                return "Equipment";
+            }
+
+            switch (type)
+            {
+                case ItemDrop.ItemData.ItemType.Consumable:
+                    return "Consumables";
+                case ItemDrop.ItemData.ItemType.Ammo:
+                case ItemDrop.ItemData.ItemType.AmmoNonEquipable:
+                    return "Ammo";
+                case ItemDrop.ItemData.ItemType.Material:
+                    return "Materials";
+                case ItemDrop.ItemData.ItemType.Fish:
+                    return "Fish";
+                case ItemDrop.ItemData.ItemType.Trophy:
+                    return "Trophies";
+                default:
+                    return "Misc";
+            }
         }
 
         private static int Compare(ItemDrop.ItemData a, ItemDrop.ItemData b)

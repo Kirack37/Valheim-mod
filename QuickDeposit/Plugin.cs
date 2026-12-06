@@ -13,7 +13,7 @@ namespace QuickDeposit
     {
         public const string ModGuid = "kirack37.QuickDeposit";
         public const string ModName = "QuickDeposit";
-        public const string ModVersion = "1.5.0";
+        public const string ModVersion = "1.6.0";
 
         internal static ConfigEntry<KeyboardShortcut> DepositKey;
         internal static ConfigEntry<float> Range;
@@ -42,6 +42,7 @@ namespace QuickDeposit
         internal static ConfigEntry<KeyboardShortcut> SortKey;
         internal static ConfigEntry<bool> SortPlayerInventory;
         internal static ConfigEntry<bool> SortHotbar;
+        internal static ConfigEntry<string> SortKeepInPlace;
 
         internal static ConfigEntry<KeyboardShortcut> SearchKey;
         internal static ConfigEntry<float> SearchRange;
@@ -123,6 +124,11 @@ namespace QuickDeposit
             SortHotbar = Config.Bind("Sort", "SortHotbar", false,
                 "If true, the hotbar (first row of your inventory) is sorted too. If false, it is left as it is.");
 
+            SortKeepInPlace = Config.Bind("Sort", "KeepInPlace", "Equipment,Consumables",
+                "Kinds of items that sorting never moves in YOUR inventory, so the layout you chose stays as it is. " +
+                "The other items are sorted into the free slots around them. Comma-separated, any of: Equipment " +
+                "(weapons, shields, tools, torches, armor, capes, belts...), Consumables (food, meads, potions), Ammo, " +
+                "Materials, Fish, Trophies, Misc. Leave it empty to sort everything. Containers are always fully sorted.");
             SearchKey = Config.Bind("Search", "SearchKey",
                 new KeyboardShortcut(KeyCode.B, KeyCode.LeftAlt),
                 "Key (or key combination) that opens the search box. Type part of an item name (in the game's " +

@@ -7,7 +7,7 @@ namespace QuickDeposit
     internal static class Depositor
     {
         // Weapons, tools and armor are never stored.
-        private static readonly HashSet<ItemDrop.ItemData.ItemType> GearTypes = new HashSet<ItemDrop.ItemData.ItemType>
+        internal static readonly HashSet<ItemDrop.ItemData.ItemType> GearTypes = new HashSet<ItemDrop.ItemData.ItemType>
         {
             ItemDrop.ItemData.ItemType.OneHandedWeapon,
             ItemDrop.ItemData.ItemType.TwoHandedWeapon,

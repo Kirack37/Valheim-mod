@@ -106,7 +106,13 @@ Al pulsar Alt izquierdo + O:
   fila).
 - Los montones a medias del mismo objeto se juntan (por ejemplo, 30 + 40 de madera pasan a 50 + 20).
 - El orden es: materiales, comida, pescado, munición, trofeos, varios, y después armas,
-  herramientas y armaduras. Dentro de cada grupo, por orden alfabético.
+  herramientas y armaduras. Dentro de cada grupo, por orden alfabético (con el nombre en tu
+  idioma), luego por calidad (mejor primero) y luego por cantidad (montón más grande primero).
+- **En tu inventario se respeta tu colocación:** por defecto, el equipo (armas, escudos,
+  herramientas, armaduras, capas…) y la comida, los hidromieles y las pociones **no se mueven**
+  de su casilla. El resto se ordena en las casillas libres que quedan alrededor, de arriba
+  abajo y de izquierda a derecha. Qué se queda quieto se elige en `KeepInPlace`.
+- En los cofres se ordena todo.
 - Lo que llevas equipado no se junta con otros montones (las flechas que usas siguen siendo las
   mismas).
 
@@ -145,7 +151,7 @@ vez que arrancas el juego con el mod. Los cambios se aplican al volver a entrar 
 
 | Opción | Por defecto | Qué hace |
 | --- | --- | --- |
-| `DepositKey` | `G + LeftAlt` | Tecla o combinación para guardar. |
+| `DepositKey` | `G + LeftAlt` | Tecla o combinación para guardar. Ojo: en Valheim 1.0 la **G** abre la rueda de acciones rápidas, así que Alt + G también la abre. Cambia aquí la tecla (por ejemplo `J + LeftAlt`) o cambia la de la rueda en Ajustes → Controles. |
 | `Range` | `10` | Distancia máxima a los cofres, en metros (1–50). |
 | `FillEmptySlots` | `true` | Con `false`, solo se completan los montones que ya hay; no se usan huecos libres. |
 | `IgnoreHotbar` | `true` | No guarda lo que está en la barra rápida. |
@@ -191,6 +197,7 @@ Las teclas usan los nombres de Unity: `LeftAlt`, `RightAlt`, `LeftControl`, `Lef
 | `SortKey` | `O + LeftAlt` | Tecla o combinación para ordenar. |
 | `SortPlayerInventory` | `true` | Ordena también tu inventario. |
 | `SortHotbar` | `false` | Con `true`, también ordena la barra rápida. |
+| `KeepInPlace` | `Equipment,Consumables` | Tipos de objeto que nunca se mueven en tu inventario, separados por comas: `Equipment` (armas, escudos, herramientas, armaduras, capas, cinturones…), `Consumables` (comida, hidromieles, pociones), `Ammo`, `Materials`, `Fish`, `Trophies`, `Misc`. Vacío = se ordena todo. |
 
 ### `[Search]`
 
